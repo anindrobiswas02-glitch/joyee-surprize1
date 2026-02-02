@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Joyee ❤️</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background: white;
+      max-width: 900px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    h1, h2 {
+      color: #e11d48;
+    }
+    p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #374151;
+    }
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 12px;
+      background: #f43f5e;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover { background: #be123c; }
+    .hidden { display: none; }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+      margin-top: 25px;
+    }
+    .photo-card {
+      margin-top: 25px;
+    }
+    img {
+      width: 260px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- PAGE 1: WELCOME -->
+    <div id="page1">
+      <h1>Welcome, My Love Joyee ❤️</h1>
+      <p>This little website is made only for you. Every click is a small piece of my heart.</p>
+      <button onclick="goToPage(2)">Next</button>
+    </div>
+
+    <!-- PAGE 2: OPTIONS -->
+    <div id="page2" class="hidden">
+      <h2>Choose One Letter 💌</h2>
+      <p>Each option holds a love letter written from my soul.</p>
+      <div class="options">
+        <button onclick="openLetter(0)">Letter 1</button>
+        <button onclick="openLetter(1)">Letter 2</button>
+        <button onclick="openLetter(2)">Letter 3</button>
+        <button onclick="openLetter(3)">Letter 4</button>
+        <button onclick="openLetter(4)">Letter 5</button>
+      </div>
+    </div>
+
+    <!-- PAGE 3: LETTER -->
+    <div id="page3" class="hidden">
+      <h2>For You, Joyee 💖</h2>
+      <p id="letterText"></p>
+      <button onclick="goToPage(4)">Next</button>
+    </div>
+
+    <!-- PAGE 4: PHOTO SELECTION -->
+    <div id="page4" class="hidden">
+      <h2>Choose Your Memory 📸</h2>
+      <p>Select any photo below.</p>
+      <div class="options">
+        <button onclick="showPhoto(1)">Photo One</button>
+        <button onclick="showPhoto(2)">Photo Two</button>
+      </div>
+    </div>
+
+    <!-- PAGE 5: FINAL LOVE -->
+    <div id="page5" class="hidden">
+      <h2>My Heart Belongs to You ❤️</h2>
+      <div class="photo-card">
+        <img id="finalPhoto" src="" alt="Joyee">
+      </div>
+      <p id="finalText"></p>
+    </div>
+
+  </div>
+
+<script>
+  const letters = [
+    "My dearest Joyee, I don’t know when it started, but somewhere between your smile and your silence, my heart decided that you are home. Every little thing about you feels special to me — the way you talk, the way you care, and even the way you stay quiet. When life feels heavy, the thought of you makes everything lighter. I may not be perfect, but my love for you is honest, deep, and forever. I want to stand beside you in every phase of life, holding your hand, choosing you every single day.",
+
+    "Joyee, loving you is not just a feeling, it is a promise I make to myself every morning. A promise to care for you, to respect you, and to never give up on us. You are the reason my heart feels calm even in chaos. When I imagine my future, your presence is always there — in my happiness, in my struggles, and in my dreams. You are not just someone I love, you are someone I believe in with my whole heart.",
+
+    "To my beautiful Joyee, sometimes I wish I could show you my heart just so you could see how deeply your name is written there. Every memory with you is precious to me, and every moment without you feels incomplete. You inspire me to be better, to love deeper, and to dream bigger. No matter how far life takes us, my heart will always find its way back to you.",
+
+    "Joyee, you are the kind of love people search for their entire lives. You make ordinary days feel meaningful and simple moments feel magical. When you smile, my worries fade away. When you are sad, my heart aches to make things better. I want to be your safe place, just like you are mine. I don’t want a perfect story, I just want a real one — with you.",
+
+    "My love Joyee, if I had to choose between a thousand lifetimes and one life with you, I would choose you every single time. You are my comfort, my strength, and my favorite person. I don’t know what tomorrow holds, but I know one thing for sure — my love for you will only grow stronger with time. I am yours, in this life and in every life after this."
+  ];
+
+  function goToPage(n) {
+    document.querySelectorAll('[id^="page"]').forEach(p => p.classList.add('hidden'));
+    document.getElementById('page' + n).classList.remove('hidden');
+  }
+
+  function openLetter(i) {
+    document.getElementById('letterText').innerText = letters[i];
+    goToPage(3);
+  }
+
+  function showPhoto(n) {
+    const img = document.getElementById('finalPhoto');
+    const text = document.getElementById('finalText');
+
+    if (n === 1) {
+      img.src = 'joyee1.jpg';
+      text.innerText = "Joyee, when I look at you, I see my future. I see endless love, care, and moments we will share together.";
+    } else {
+      img.src = 'joyee2.jpg';
+      text.innerText = "My love Joyee, you are my favorite chapter of life. Every heartbeat of mine speaks only your name.";
+    }
+    goToPage(5);
+  }
+</script>
+</body>
+</html>
